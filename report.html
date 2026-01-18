@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Corruption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+  <script src="main.js"></script>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="header-box">
+    <h1>Report Corruption</h1>
+    <p>Provide accurate details. Your identity will remain anonymous.</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="report-container">
+
+    <!-- SINGLE FORM -->
+    <form id="reportForm" class="report-form">
+
+      <label for="type">Type of Corruption</label>
+      <select id="type" required>
+        <option value="">Select an option</option>
+        <option value="Bribery">Bribery</option>
+        <option value="Abuse of Power">Abuse of Power</option>
+        <option value="Fraud">Fraud</option>
+        <option value="Harassment">Harassment</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="location">Location / Department</label>
+      <input
+        type="text"
+        id="location"
+        placeholder="Eg: Municipal Office, Traffic Police"
+        required
+      />
+
+      <label for="phone">Mobile Number (Optional)</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="Enter mobile number (optional)"
+      />
+
+      <label for="description">Description of Incident</label>
+      <textarea
+        id="description"
+        rows="5"
+        placeholder="Explain what happened..."
+        required
+      ></textarea>
+
+      <label for="date">Date of Incident</label>
+      <input type="date" id="date" required />
+
+      <button type="submit">Submit Report</button>
+
+    </form>
+
+  </main>
+
+  <!-- BOTTOM SECURITY BOX -->
+  <div class="bottom-bar">
+    <p>Your identity is protected & secure</p>
+    <img
+      src="https://img.icons8.com/ios-filled/50/ffffff/lock.png"
+      class="lock-icon"
+      alt="Secure"
+    />
+  </div>
+
+  <script>
+    document.getElementById("reportForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const type = document.getElementById("type").value.trim();
+  const location = document.getElementById("location").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const date = document.getElementById("date").value;
+
+  if (!type || !location || !description || !date) {
+    alert("Please fill in all required details before continuing.");
+    return;
+  }
+
+  // All good → move to evidence page
+  window.location.href = "evidence.html";
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Evidence</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0c3b66, #041a2f);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HEADER */
+    .header-box {
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(to right, #0f4c81, #0a355c);
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .header-box h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .header-box p {
+      margin-top: 6px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* MAIN CARD */
+    .evidence-card {
+      margin-top: 60px;
+      width: 90%;
+      max-width: 420px;
+      background: linear-gradient(145deg, #0e3f68, #082a48);
+      border-radius: 22px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .evidence-card h2 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .evidence-card p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    /* UPLOAD AREA */
+    .upload-area {
+      border: 2px dashed rgba(255,255,255,0.4);
+      border-radius: 16px;
+      padding: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .upload-area:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .upload-area img {
+      width: 45px;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .upload-area span {
+      display: block;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* BOTTOM ACTION BOX */
+    .bottom-action {
+      margin-top: 25px;
+      width: 90%;
+      max-width: 420px;
+      background: linear-gradient(to right, #1aa3ff, #00c6ff);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      transition: 0.2s;
+    }
+
+    .bottom-action:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 480px) {
+      .evidence-card {
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header-box">
+    <h1>Report Corruption</h1>
+    <p>Upload evidence if available. This step is optional.</p>
+  </div>
+
+  <!-- EVIDENCE CARD -->
+  <div class="evidence-card">
+    <h2>Upload Evidence (Optional)</h2>
+    <p>You may upload photos, videos, or documents to support your report.</p>
+
+    <div class="upload-area" id="uploadArea">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/upload.png" alt="Upload">
+      <span id="uploadText">Tap to upload evidence</span>
+    </div>
+
+    <input
+      type="file"
+      id="evidenceFile"
+      accept="image/*,video/*,.pdf,.doc,.docx"
+    >
+  </div>
+
+  <!-- SKIP / SUBMIT BOX -->
+  <div class="bottom-action" id="actionBtn">
+    Skip & Submit
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const fileInput = document.getElementById("evidenceFile");
+    const actionBtn = document.getElementById("actionBtn");
+    const uploadText = document.getElementById("uploadText");
+    const uploadArea = document.getElementById("uploadArea");
+
+    // Open file dialog safely (no glitch)
+    uploadArea.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    // Change text when file selected
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        uploadText.textContent = "File selected";
+        actionBtn.textContent = "Submit Evidence";
+      } else {
+        uploadText.textContent = "Tap to upload evidence";
+        actionBtn.textContent = "Skip & Submit";
+      }
+    });
+
+    // Final submit
+    actionBtn.addEventListener("click", () => {
+      alert("Report submitted successfully.");
+      window.location.href = "success.html";
+    });
+  </script>
+
+</body>
+</html>

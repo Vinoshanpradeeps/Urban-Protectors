@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency SOS</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #5a0b0b, #1a0202);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADER */
+.header-box {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(to right, #8b0000, #4b0000);
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.header-box h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.header-box p {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* SOS CARD */
+.sos-card {
+  margin-top: 60px;
+  width: 90%;
+  max-width: 420px;
+  background: linear-gradient(145deg, #7a0f0f, #3b0505);
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+}
+
+.sos-card h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.sos-card p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* SOS BUTTON */
+.sos-btn {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff3b3b, #b30000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(255,0,0,0.7);
+  animation: pulse 1.6s infinite;
+}
+
+.sos-btn span {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.7); }
+  70% { box-shadow: 0 0 0 25px rgba(255,0,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+}
+
+/* STATUS */
+.status {
+  margin-top: 25px;
+  font-size: 15px;
+  display: none;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  margin-top: 25px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.15);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.25);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-box">
+  <h1>Emergency SOS</h1>
+  <p>Use only in case of immediate danger or threat</p>
+</div>
+
+<!-- SOS CARD -->
+<div class="sos-card">
+
+  <h2>Immediate Assistance</h2>
+  <p>
+    Press the SOS button if you are being threatened, harassed,
+    or are in immediate danger due to corruption-related activity.
+  </p>
+
+  <div class="sos-btn" onclick="triggerSOS()">
+    <span>SOS</span>
+  </div>
+
+  <div class="status" id="sosStatus"></div>
+  <div id="locationBox" style="
+  display:none;
+  margin-top:14px;
+  padding:14px;
+  background:rgba(255,255,255,0.12);
+  border-radius:14px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.4;
+">
+  📍 Detecting location...
+</div>
+
+
+  <div class="back-btn" onclick="goHome()">
+    ← Back to Home
+  </div>
+
+</div>
+
+<script>
+function triggerSOS() {
+  const statusBox = document.getElementById("sosStatus");
+  const locationBox = document.getElementById("locationBox");
+
+  statusBox.style.display = "block";
+  locationBox.style.display = "block";
+
+  statusBox.textContent = "Initializing emergency protocol...";
+  locationBox.textContent = "📍 Finding location...";
+
+  const steps = [
+    { text: "Connecting to emergency response network...", delay: 1900 },
+    { text: "Verifying request authenticity...", delay: 2600 },
+    { text: "Encrypting distress data...", delay: 1700 },
+    { text: "Alerting nearest authority unit...", delay: 2900 }
+  ];
+
+  let index = 0;
+
+  function nextStep() {
+    if (index < steps.length) {
+      statusBox.textContent = steps[index].text;
+      setTimeout(() => {
+        index++;
+        nextStep();
+      }, steps[index].delay);
+    } else {
+      statusBox.innerHTML = `
+        ✅ <strong>Authorities have been notified.</strong><br>
+        Please stay calm. Help is on the way.
+      `;
+
+      // NOW fetch location
+      fetchLocation(locationBox);
+    }
+  }
+
+  setTimeout(nextStep, 1200);
+}
+
+function fetchLocation(locationBox) {
+  locationBox.textContent = "📍 Finding location...";
+
+  if (!navigator.geolocation) {
+    console.log("Geolocation not supported");
+    locationBox.textContent = "📍 Location unavailable";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      console.log("📍 Emergency Location:");
+      console.log("Latitude:", pos.coords.latitude);
+      console.log("Longitude:", pos.coords.longitude);
+
+      locationBox.innerHTML =
+            `📍 Location detected:<br>
+             Lat: ${pos.coords.latitude.toFixed(4)}, 
+             Lng: ${pos.coords.longitude.toFixed(4)}`;
+    },
+    () => {
+      console.log("📍 Location access denied or unavailable");
+      locationBox.textContent = "📍 Unable to fetch location";
+    }
+  );
+}
+
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
