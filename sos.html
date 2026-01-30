@@ -158,6 +158,9 @@ body {
 </div>
 
 <script>
+let sirenAudio = new Audio("sos-signal-137144.mp3");
+sirenAudio.loop = true;
+
 function triggerSOS() {
   const statusBox = document.getElementById("sosStatus");
   const locationBox = document.getElementById("locationBox");
@@ -167,6 +170,18 @@ function triggerSOS() {
 
   statusBox.textContent = "Initializing emergency protocol...";
   locationBox.textContent = "📍 Finding location...";
+
+  // 🔊 Start siren
+  sirenAudio.currentTime = 0;
+  sirenAudio.play().catch(() => {
+    console.log("Audio blocked until user interaction");
+  });
+
+  // ⏱ Stop siren after 25 seconds
+  setTimeout(() => {
+    sirenAudio.pause();
+    sirenAudio.currentTime = 0;
+  }, 25000);
 
   const steps = [
     { text: "Connecting to emergency response network...", delay: 1900 },
@@ -190,13 +205,13 @@ function triggerSOS() {
         Please stay calm. Help is on the way.
       `;
 
-      // NOW fetch location
       fetchLocation(locationBox);
     }
   }
 
   setTimeout(nextStep, 1200);
 }
+
 
 function fetchLocation(locationBox) {
   locationBox.textContent = "📍 Finding location...";
